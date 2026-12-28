@@ -23,7 +23,15 @@ class Index {
 
             if (val.startsWith('--build')) {
                 let buildType = val.split('=')[1]
-                if (buildType == 'platform') return await this.buildPlatform()
+                if (buildType == 'platform') {
+                    try {
+                        await this.buildPlatform()
+                    } catch (err) {
+                        console.error('Error during build!', err)
+                        process.exit(1)
+                    }
+                    return
+                }
             }
         });
     }
@@ -57,9 +65,16 @@ class Index {
         }
     }
 
+    publishMode() {
+        const arg = process.argv.find(val => val.startsWith('--publish='));
+        return arg ? arg.split('=')[1] : null;
+    }
+
     async buildPlatform() {
         await this.Obfuscate();
-        builder.build({
+        const publish = this.publishMode();
+        await builder.build({
+            publish: publish || undefined,
             config: {
                 generateUpdatesFilesForAllChannels: false,
                 appId: preductname,
@@ -132,11 +147,8 @@ class Index {
                     }]
                 }
             }
-        }).then(() => {
-            console.log('le build est terminé')
-        }).catch(err => {
-            console.error('Error during build!', err)
-        })
+        });
+        console.log('le build est terminé');
     }
 
     getFiles(path, file = []) {
