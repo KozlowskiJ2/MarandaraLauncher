@@ -9,9 +9,11 @@
         "name": "luuxis, Inc.",
         "url": "https://github.com/Luuxis/Selvania-Launcher"
     },
-    "url": "http://127.0.0.1:3847",
+    "url": "https://raw.githubusercontent.com/KozlowskiJ2/MarandaraLauncher/master/distribution",
     "scripts": {
         "sync-pack": "node tools/sync-pack.js",
+        "publish-pack": "node tools/publish-pack.js",
+        "publish-github": "node tools/publish-github.js",
         "serve": "node tools/serve-webfolder.js",
         "start": "node tools/dev.js",
         "dev": "node tools/dev.js --devtools",

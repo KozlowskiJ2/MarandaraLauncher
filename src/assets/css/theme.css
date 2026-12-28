@@ -1,17 +1,17 @@
 .global {
     --element-color: #c4a15a;
-    --transition: all 0.5s cubic-bezier(1, 0.46, 0, 1.29);
-    --dark-color: #1a120c;
+    --transition: all 0.25s ease;
+    --dark-color: #0c0b0a;
     --light-color: #f3ead7;
 }
 
 .dark {
-    --color: #f3ead7;
-    --background: #1a120c;
-    --background-element: #2b2118;
-    --background-transparent: #1a120ccc;
-    --shadow: rgba(10, 7, 4, 0.7);
-    --svg-color: brightness(0) saturate(100%) invert(90%) sepia(18%) saturate(486%) hue-rotate(358deg) brightness(96%) contrast(90%);
+    --color: #f4f1ea;
+    --background: #0c0b0a;
+    --background-element: #161310;
+    --background-transparent: rgba(8, 8, 8, 0.55);
+    --shadow: rgba(0, 0, 0, 0.7);
+    --svg-color: brightness(0) invert(1);
 }
 
 .light {

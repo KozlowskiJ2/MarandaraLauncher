@@ -1,0 +1,40 @@
+{
+  "Marandara": {
+    "name": "Marandara",
+    "url": "https://raw.githubusercontent.com/KozlowskiJ2/MarandaraLauncher/master/distribution/Marandara-files.json",
+    "loader": {
+      "minecraft_version": "1.21.1",
+      "loader_type": "neoforge",
+      "loader_version": "21.1.268"
+    },
+    "verify": true,
+    "ignored": [
+      "logs",
+      "saves",
+      "screenshots",
+      "crash-reports",
+      "local",
+      ".cache",
+      "options.txt",
+      "optionsof.txt",
+      "usernamecache.json",
+      "usercache.json",
+      "servers.dat",
+      "config/axiom",
+      "config/sodium-options.json",
+      "config/iris.properties"
+    ],
+    "whitelist": [],
+    "whitelistActive": false,
+    "jvm_args": [
+      "-Djava.net.preferIPv4Stack=true",
+      "-Djava.net.preferIPv6Addresses=false"
+    ],
+    "game_args": [],
+    "status": {
+      "nameServer": "Marandara",
+      "ip": "127.0.0.1",
+      "port": 25565
+    }
+  }
+}

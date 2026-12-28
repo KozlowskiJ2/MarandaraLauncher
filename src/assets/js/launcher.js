@@ -9,7 +9,8 @@ import Settings from './panels/settings.js';
 
 // import modules
 import { logger, config, changePanel, database, popup, setBackground, accountSelect, addAccount, pkg } from './utils.js';
-const { AZauth, Microsoft, Mojang } = require('minecraft-java-core');
+import { refreshMicrosoftAccount } from './utils/session.js';
+const { AZauth, Mojang } = require('minecraft-java-core');
 
 // libs
 const { ipcRenderer } = require('electron');
@@ -150,7 +151,7 @@ class Launcher {
                         background: false
                     });
 
-                    let refresh_accounts = await new Microsoft(this.config.client_id).refresh(account);
+                    let refresh_accounts = await refreshMicrosoftAccount(this.config.client_id, account);
 
                     if (refresh_accounts.error) {
                         await this.db.deleteData('accounts', account_ID)
@@ -259,6 +260,32 @@ class Launcher {
         } else {
             popupRefresh.closePopup()
             changePanel('login');
+        }
+
+        try {
+            let home = document.querySelector('.home');
+            let play = document.querySelector('.play-btn');
+            let user = document.querySelector('.home-user');
+            let bottom = document.querySelector('.home-bottom');
+            fs.writeFileSync('data/ui-debug.json', JSON.stringify({
+                active: document.querySelector('.active')?.className,
+                homeClass: home?.className,
+                homeText: home?.innerText,
+                homeHTMLLength: home?.innerHTML?.length,
+                hasUser: !!user,
+                hasPlay: !!play,
+                playText: play?.textContent,
+                userRect: user?.getBoundingClientRect(),
+                playRect: play?.getBoundingClientRect(),
+                bottomRect: bottom?.getBoundingClientRect(),
+                userDisplay: user ? getComputedStyle(user).display : null,
+                playDisplay: play ? getComputedStyle(play).display : null,
+                bottomDisplay: bottom ? getComputedStyle(bottom).display : null,
+                homeOpacity: home ? getComputedStyle(home).opacity : null,
+                bg: document.body.style.backgroundImage
+            }, null, 2));
+        } catch (err) {
+            fs.writeFileSync('data/ui-debug.json', String(err && err.stack || err));
         }
     }
 }

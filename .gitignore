@@ -12,6 +12,9 @@ data
 # Local pack source paths (machine-specific)
 pack-sources.json
 
+# Copied pack used only for hosting; junctions stay in webfolder/
+publish/
+
 # Pack files are linked locally from the modpack / CurseForge instance
 webfolder/.cache
 webfolder/**/*.jar

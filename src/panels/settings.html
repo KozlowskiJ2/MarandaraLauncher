@@ -2,29 +2,103 @@
     <div class="nav-settings">
         <p>Configurações</p>
         <div class="nav-box">
-            <div id="account" class="nav-settings-btn active-settings-BTN">CONTAS</div>
-            <div id="java" class="nav-settings-btn">JAVA</div>
-            <div id="resolution" class="nav-settings-btn">RESOLUÇÃO</div>
-            <div id="launcher" class="nav-settings-btn">LAUNCHER</div>
-            <div id="save" class="nav-settings-btn">INÍCIO</div>
+            <div id="account" class="nav-settings-btn active-settings-BTN">Conta</div>
+            <div id="minecraft" class="nav-settings-btn">Minecraft</div>
+            <div id="mods" class="nav-settings-btn">Mods</div>
+            <div id="java" class="nav-settings-btn">Java</div>
+            <div id="launcher" class="nav-settings-btn">Launcher</div>
+            <div class="nav-spacer"></div>
+            <div id="about" class="nav-settings-btn">Sobre</div>
+            <div id="updates" class="nav-settings-btn">Atualizações</div>
+            <div class="nav-done-wrap">
+                <div class="nav-done-line"></div>
+                <div id="save" class="nav-settings-btn nav-done">Concluído</div>
+            </div>
         </div>
     </div>
 
-    <div id="account-tab" class="container-settings active-container-settings">
-        <div class="titre-tab">Contas de jogador</div>
+    <div id="account-tab" class="container-settings active-container-settings content-scroll">
+        <div class="settings-tab-header">
+            <div class="titre-tab">Configuração da conta</div>
+            <div class="settings-tab-desc">Adicione ou escolha a conta usada para entrar no jogo.</div>
+        </div>
 
-        <div class="accounts-list content-scroll">
-            <div class="account" id="add">
-                <div class="add-profile">
-                    <div class="icon-account-add"></div>
+        <div class="account-type-block">
+            <div class="account-type-header">
+                <div class="account-type-name">
+                    <span class="ms-logo" aria-hidden="true"></span>
+                    Microsoft
                 </div>
-                <div class="add-text-profile">Adicionar conta</div>
+                <div class="add-microsoft-account account-add-link">+ Adicionar uma conta Microsoft</div>
+            </div>
+            <div class="accounts-list content-scroll">
+                <div class="account" id="add">
+                    <div class="add-profile">
+                        <div class="icon-account-add"></div>
+                    </div>
+                    <div class="add-text-profile">Adicionar conta</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="minecraft-tab" class="container-settings content-scroll">
+        <div class="settings-tab-header">
+            <div class="titre-tab">Configurações do Minecraft</div>
+            <div class="settings-tab-desc">Resolução da janela do jogo.</div>
+        </div>
+        <div class="settings-elements-box">
+            <div class="setting-text">
+                Defina uma resolução personalizada para o jogo caber melhor na sua tela.<br>
+                Por padrão o jogo abre em 854 X 480.<br>
+                A resolução ideal é 1280 X 720.
+            </div>
+            <div class="settings-elements content-center">
+                <div class="input-size-element">
+                    <input type="number" class="width-size input-resolution">
+                    <div class="size-cross"></div>
+                    <input type="number" class="height-size input-resolution">
+                </div>
+                <div class="size-reset size-btn">Padrão</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="mods-tab" class="container-settings content-scroll">
+        <div class="settings-tab-header">
+            <div class="titre-tab">Configurações do Mod</div>
+            <div class="settings-tab-desc">O pack Marandara é instalado e verificado pelo launcher.</div>
+        </div>
+        <div class="mods-pack-card">
+            <img src="assets/images/icon/icon.png" alt="Marandara">
+            <div>
+                <div class="mods-pack-name">Marandara</div>
+                <div class="mods-pack-meta">Minecraft 1.21.1 · NeoForge 21.1.268 · Java 21</div>
+            </div>
+        </div>
+        <div class="settings-section-title">Mods obrigatórios</div>
+        <div class="settings-elements-box">
+            <div class="setting-text">
+                Os mods do pack, incluindo o <b>OcaikosMod</b>, são obrigatórios e conferidos a cada vez que você clica em Jogar.
+                Arquivos alterados ou faltando são baixados de novo pelo launcher.
+            </div>
+            <div class="mods-count-line">Mods no pack: <span id="mods-count">—</span></div>
+        </div>
+        <div class="settings-section-title">Mods opcionais</div>
+        <div class="settings-elements-box">
+            <div class="setting-text">
+                Este launcher ainda não gerencia mods opcionais, drop-in ou shaderpacks por interruptor.
+                O conteúdo jogável vem do pack Marandara publicado no backend.
             </div>
         </div>
     </div>
 
     <div id="java-tab" class="container-settings content-scroll">
-        <div class="titre-tab">Memória RAM do jogo</div>
+        <div class="settings-tab-header">
+            <div class="titre-tab">Configurações do Java</div>
+            <div class="settings-tab-desc">Memória e executável usados para abrir o jogo.</div>
+        </div>
+        <div class="titre-tab section-title">Memória RAM do jogo</div>
         <div class="settings-elements-box">
             <div class="setting-text">
                 Defina a quantidade de RAM alocada ao jogo. Mais memória costuma melhorar o desempenho.<br>
@@ -51,7 +125,7 @@
             </div>
         </div>
 
-        <div class="titre-tab">Caminho do Java</div>
+        <div class="titre-tab section-title">Caminho do Java</div>
         <div class="settings-elements-box">
             <div class="setting-text">
                 O launcher usa uma versão embutida do Java.<br>
@@ -69,27 +143,13 @@
         </div>
     </div>
 
-    <div id="resolution-tab" class="container-settings">
-        <div class="titre-tab">Resolução do Minecraft</div>
-        <div class="settings-elements-box">
-            <div class="setting-text">
-                Defina uma resolução personalizada para o jogo caber melhor na sua tela.<br>
-                Por padrão o jogo abre em 854 X 480.<br>
-                A resolução ideal é 1280 X 720.
-            </div>
-            <div class="settings-elements content-center">
-                <div class="input-size-element">
-                    <input type="number" class="width-size input-resolution">
-                    <div class="size-cross"></div>
-                    <input type="number" class="height-size input-resolution">
-                </div>
-                <div class="size-reset size-btn">Padrão</div>
-            </div>
-        </div>
-    </div>
-
     <div id="launcher-tab" class="container-settings content-scroll">
-        <div class="titre-tab">Downloads simultâneos</div>
+        <div class="settings-tab-header">
+            <div class="titre-tab">Configurações do Launcher</div>
+            <div class="settings-tab-desc">Opções relacionadas ao launcher.</div>
+        </div>
+
+        <div class="titre-tab section-title">Downloads simultâneos</div>
         <div class="settings-elements-box">
             <div class="setting-text">
                 Este parâmetro define quantos arquivos podem ser baixados ao mesmo tempo na atualização ou no download de recursos.<br><br>
@@ -103,12 +163,10 @@
             </div>
         </div>
 
-        <div class="titre-tab">Tema claro e escuro</div>
+        <div class="titre-tab section-title">Tema claro e escuro</div>
         <div class="settings-elements-box">
             <div class="setting-text">
-                Escolha entre o tema claro e o tema escuro para personalizar a aparência do launcher.<br><br>
-                A troca de tema pode mudar a leitura e o visual da interface.<br>
-                Selecione o que ficar melhor para você.
+                O visual cinematográfico do launcher usa o tema escuro. Você ainda pode escolher claro ou automático.
             </div>
             <div class="settings-elements content-center theme-box">
                 <div class="theme-btn theme-btn-clair">Claro</div>
@@ -117,17 +175,78 @@
             </div>
         </div>
 
-        <div class="titre-tab">Comportamento ao iniciar o jogo</div>
+        <div class="titre-tab section-title">Comportamento ao iniciar o jogo</div>
         <div class="settings-elements-box">
             <div class="setting-text">
                 Você pode escolher se o launcher fecha sozinho ou continua aberto quando o jogo inicia.
             </div>
-
             <div class="settings-elements content-evenly close-box">
                 <div class="close-launcher close-btn">Fechar o launcher depois de abrir o jogo</div>
                 <div class="close-none close-btn">Manter o launcher aberto</div>
                 <div class="close-all close-btn">Fechar o jogo se o launcher for fechado</div>
             </div>
+        </div>
+
+        <div class="titre-tab section-title">Diretório de Dados</div>
+        <div class="settings-elements-box">
+            <div class="setting-text">
+                Pasta onde o launcher guarda o jogo, o Java embutido e a instância Marandara.
+                Este caminho é definido pelo launcher e não pode ser alterado por aqui.
+            </div>
+            <input type="text" class="data-directory-input" disabled>
+        </div>
+    </div>
+
+    <div id="about-tab" class="container-settings content-scroll">
+        <div class="settings-tab-header">
+            <div class="titre-tab">Sobre</div>
+            <div class="settings-tab-desc">Ver informação e notas de atualização da versão atual.</div>
+        </div>
+        <div class="about-card">
+            <div class="about-brand">
+                <img src="assets/images/icon/icon.png" alt="Marandara">
+                <div class="about-title">Marandara Launcher</div>
+            </div>
+            <div class="about-version-row">
+                <span class="about-check">✓</span>
+                <div>
+                    <div class="about-stable">Versão Estável</div>
+                    <div>Versão <span class="about-version">0.1.0</span></div>
+                </div>
+            </div>
+            <div class="about-links">
+                <span class="about-link" data-url="https://github.com/KozlowskiJ2/MarandaraLauncher">Fonte</span>
+                <span class="about-link" data-url="https://github.com/Luuxis/Selvania-Launcher">Fonte Original</span>
+                <span class="about-link" data-url="https://github.com/Luuxis/Selvania-Launcher">Suporte</span>
+            </div>
+        </div>
+        <div class="about-card">
+            <div class="settings-section-title">Notas de Atualização</div>
+            <div class="about-changelog-title">Marandara Launcher v0.1.0</div>
+            <div class="setting-text">
+                Primeira versão do launcher Marandara, baseada no Selvania Launcher de Luuxis.
+                Interface em português, tema escuro cinematográfico e backend local para o pack Minecraft 1.21.1 + NeoForge.
+                O crédito e a licença de Luuxis permanecem neste projeto.
+            </div>
+        </div>
+    </div>
+
+    <div id="updates-tab" class="container-settings content-scroll">
+        <div class="settings-tab-header">
+            <div class="titre-tab">Atualizações do Launcher</div>
+            <div class="settings-tab-desc">Baixar, instalar e revisar atualizações para o launcher.</div>
+        </div>
+        <div class="about-card">
+            <div class="updates-status-title">Você está rodando a versão atual</div>
+            <div class="about-version-row">
+                <span class="about-check">✓</span>
+                <div>
+                    <div class="about-stable">Versão Estável</div>
+                    <div>Versão <span class="updates-version">0.1.0</span></div>
+                </div>
+            </div>
+            <div class="updates-check-btn">Procurar por Atualizações</div>
+            <div class="updates-check-result setting-text"></div>
         </div>
     </div>
 </div>

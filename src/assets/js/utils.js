@@ -36,6 +36,7 @@ async function setBackground(theme) {
     }
     body.style.backgroundImage = background ? background : theme ? '#000' : '#fff';
     body.style.backgroundSize = 'cover';
+    body.style.backgroundPosition = 'center';
 }
 
 async function changePanel(id) {
@@ -58,9 +59,12 @@ async function addAccount(data) {
     div.innerHTML = `
         <div class="profile-image" ${skin ? 'style="background-image: url(' + skin + ');"' : ''}></div>
         <div class="profile-infos">
+            <div class="profile-label">Nome de Usuário</div>
             <div class="profile-pseudo">${data.name}</div>
+            <div class="profile-label">UUID</div>
             <div class="profile-uuid">${data.uuid}</div>
         </div>
+        <div class="account-selected-label">Conta Selecionada ✓</div>
         <div class="delete-profile" id="${data.ID}">
             <div class="icon-account-delete delete-profile-icon"></div>
         </div>
@@ -75,6 +79,8 @@ async function accountSelect(data) {
     if (activeAccount) activeAccount.classList.toggle('account-select');
     account.classList.add('account-select');
     if (data?.profile?.skins[0]?.base64) headplayer(data.profile.skins[0].base64);
+    let playerName = document.querySelector('.player-name');
+    if (playerName && data?.name) playerName.textContent = data.name;
 }
 
 async function headplayer(skinBase64) {
@@ -86,30 +92,37 @@ async function setStatus(opt) {
     let nameServerElement = document.querySelector('.server-status-name')
     let statusServerElement = document.querySelector('.server-status-text')
     let playersOnline = document.querySelector('.status-player-count .player-count')
+    let statusDot = document.querySelector('.status-dot')
+    let instanceName = document.querySelector('.instance-name')
 
     if (!opt) {
         statusServerElement.classList.add('red')
-        statusServerElement.innerHTML = `Fora de linha - 0 ms`
-        document.querySelector('.status-player-count').classList.add('red')
-        playersOnline.innerHTML = '0'
+        statusServerElement.innerHTML = `Desligado`
+        document.querySelector('.status-player-count')?.classList.add('red')
+        statusDot?.classList.add('red')
+        if (playersOnline) playersOnline.innerHTML = '0'
         return
     }
 
     let { ip, port, nameServer } = opt
-    nameServerElement.innerHTML = nameServer
+    if (nameServerElement) nameServerElement.innerHTML = nameServer
+    if (instanceName && nameServer) instanceName.textContent = String(nameServer).toUpperCase()
     let status = new Status(ip, port);
     let statusServer = await status.getStatus().then(res => res).catch(err => err);
 
     if (!statusServer.error) {
         statusServerElement.classList.remove('red')
-        document.querySelector('.status-player-count').classList.remove('red')
-        statusServerElement.innerHTML = `Em linha - ${statusServer.ms ? statusServer.ms : 0} ms`
-        playersOnline.innerHTML = statusServer.playersConnect ? statusServer.playersConnect : '0'
+        document.querySelector('.status-player-count')?.classList.remove('red')
+        statusDot?.classList.remove('red')
+        let players = statusServer.playersConnect ? statusServer.playersConnect : 0
+        statusServerElement.innerHTML = `${players} jogadores`
+        if (playersOnline) playersOnline.innerHTML = players
     } else {
         statusServerElement.classList.add('red')
-        statusServerElement.innerHTML = `Fora de linha - 0 ms`
-        document.querySelector('.status-player-count').classList.add('red')
-        playersOnline.innerHTML = '0'
+        statusServerElement.innerHTML = `Desligado`
+        document.querySelector('.status-player-count')?.classList.add('red')
+        statusDot?.classList.add('red')
+        if (playersOnline) playersOnline.innerHTML = '0'
     }
 }
 

@@ -10,7 +10,23 @@ body {
     user-select: none;
     color: var(--color);
     font-family: 'Poppins';
-    font-weight: bolder;
+    font-weight: 500;
+    background-color: #07090c;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.frame-title {
+    position: fixed;
+    top: 4px;
+    left: 12px;
+    z-index: 12;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.88);
+    pointer-events: none;
 }
 
 img {
@@ -80,10 +96,10 @@ input::-webkit-inner-spin-button {
 .other .button-frame {
     position: relative;
     display: table-cell;
-    width: 30px;
+    width: 36px;
     height: 26px;
     transition: color .2s, background-color .2s;
-    color: black;
+    color: #f8f9f9;
     cursor: pointer;
 }
 
@@ -149,17 +165,18 @@ input::-webkit-inner-spin-button {
 
 .popup-tab {
     width: 40%;
-    padding: 15px;
-    background: var(--background);
-    border-radius: 15px;
+    padding: 18px 20px;
+    background: rgba(10, 10, 10, 0.92);
+    border: 1px solid rgba(196, 161, 90, 0.35);
     z-index: 10;
 }
 
 .popup-title {
     text-align: center;
-    font-size: 2rem;
-    border-bottom: solid 4px var(--color);
+    font-size: 1.4rem;
+    border-bottom: solid 1px rgba(255, 255, 255, 0.2);
     margin-bottom: 1rem;
+    padding-bottom: 0.4rem;
 }
 
 .popup-options {
@@ -171,12 +188,12 @@ input::-webkit-inner-spin-button {
 .popup-button {
     background: none;
     color: var(--color);
-    border: solid 4px var(--element-color);
-    border-radius: 10px;
-    padding: 0.3rem 4rem;
+    border: solid 1px var(--element-color);
+    padding: 0.3rem 2.4rem;
     font-size: inherit;
-    font-weight: bold;
+    font-weight: 700;
     margin: 15px 10px;
+    cursor: pointer;
 }
 
 .panel {

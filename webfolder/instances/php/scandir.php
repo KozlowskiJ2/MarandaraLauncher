@@ -3,6 +3,8 @@ function scanAllDir($dir) {
     $result = [];
     foreach(scandir($dir) as $filename) {
         if ($filename[0] === '.') continue;
+        if ($filename === 'README.md' || $filename === 'php') continue;
+        if (substr($filename, -4) === '.bak' || substr($filename, -9) === '.disabled') continue;
         $filePath = $dir . '/' . $filename;
         if (is_dir($filePath)) {
             foreach (scanAllDir($filePath) as $childFilename) {

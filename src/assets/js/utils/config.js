@@ -1,39 +1,52 @@
 /**
  * @author Luuxis
  * Luuxis License v1.0 (voir fichier LICENSE pour les détails en FR/EN)
+ *
+ * Índice estático no estilo Velvet: o launcher lê JSON público
+ * (config.json, articles.json, instances.json) e a lista de arquivos
+ * com SHA-1. Em desenvolvimento, NODE_ENV=dev aponta para o backend local.
  */
 
 const pkg = require('../package.json');
 const nodeFetch = require("node-fetch");
 const convert = require('xml-js');
-let url = pkg.user ? `${pkg.url}/${pkg.user}` : pkg.url
 
-let config = `${url}/config`;
-let articles = `${url}/articles`;
+const dev = process.env.NODE_ENV === 'dev';
+const localUrl = process.env.MARANDARA_BACKEND_URL || 'http://127.0.0.1:3847';
+let url = dev
+    ? localUrl
+    : (pkg.user ? `${pkg.url}/${pkg.user}` : pkg.url);
+url = String(url || '').replace(/\/+$/, '');
+
+async function fetchJson(candidates) {
+    let lastError = { error: { code: 'unreachable', message: 'servidor inacessível' } };
+    for (const candidate of candidates) {
+        try {
+            const response = await nodeFetch(candidate);
+            if (response.status === 200) return response.json();
+            lastError = { error: { code: response.statusText, message: 'servidor inacessível' } };
+        } catch (error) {
+            lastError = { error };
+        }
+    }
+    throw lastError;
+}
 
 class Config {
     GetConfig() {
-        return new Promise((resolve, reject) => {
-            nodeFetch(config).then(async config => {
-                if (config.status === 200) return resolve(config.json());
-                else return reject({ error: { code: config.statusText, message: 'servidor inacessível' } });
-            }).catch(error => {
-                return reject({ error });
-            })
-        })
+        return fetchJson([`${url}/config.json`, `${url}/config`]);
     }
 
     async getInstanceList() {
-        let urlInstance = `${url}/instances`
-        let instances = await nodeFetch(urlInstance).then(res => res.json()).catch(err => err)
-        let instancesList = []
-        instances = Object.entries(instances)
+        let instances = await fetchJson([`${url}/instances.json`, `${url}/instances`]);
+        let instancesList = [];
+        instances = Object.entries(instances);
 
         for (let [name, data] of instances) {
-            let instance = data
-            instancesList.push(instance)
+            let instance = data;
+            instancesList.push(instance);
         }
-        return instancesList
+        return instancesList;
     }
 
     async getNews(config) {
@@ -42,7 +55,7 @@ class Config {
                 nodeFetch(config.rss).then(async config => {
                     if (config.status === 200) {
                         let news = [];
-                        let response = await config.text()
+                        let response = await config.text();
                         response = (JSON.parse(convert.xml2json(response, { compact: true })))?.rss?.channel?.item;
 
                         if (!Array.isArray(response)) response = [response];
@@ -52,23 +65,16 @@ class Config {
                                 content: item['content:encoded']._text,
                                 author: item['dc:creator']._text,
                                 publish_date: item.pubDate._text
-                            })
+                            });
                         }
                         return resolve(news);
                     }
                     else return reject({ error: { code: config.statusText, message: 'servidor inacessível' } });
-                }).catch(error => reject({ error }))
-            })
-        } else {
-            return new Promise((resolve, reject) => {
-                nodeFetch(articles).then(async config => {
-                    if (config.status === 200) return resolve(config.json());
-                    else return reject({ error: { code: config.statusText, message: 'servidor inacessível' } });
-                }).catch(error => {
-                    return reject({ error });
-                })
-            })
+                }).catch(error => reject({ error }));
+            });
         }
+
+        return fetchJson([`${url}/articles.json`, `${url}/articles`]);
     }
 }
 

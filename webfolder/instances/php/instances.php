@@ -1,35 +1,14 @@
 <?php
-$instance['Marandara'] = array_merge($instance['Marandara'], array(
-    "loader" => array(
-        "minecraft_version" => "1.21.1",
-        "loader_type" => "neoforge",
-        "loader_version" => "21.1.268"
-    ),
-    "verify" => true,
-    "ignored" => array(
-        'logs',
-        'saves',
-        'screenshots',
-        'crash-reports',
-        'local',
-        '.cache',
-        'options.txt',
-        'optionsof.txt',
-        'usernamecache.json',
-        'usercache.json',
-        'servers.dat',
-        'config/axiom',
-        'config/sodium-options.json',
-        'config/iris.properties'
-    ),
-    "whitelist" => array(),
-    "whitelistActive" => false,
-    "jvm_args" => array(),
-    "game_args" => array(),
-    "status" => array(
-        "nameServer" => "Marandara",
-        "ip" => "127.0.0.1",
-        "port" => 25565
-    )
-));
+$metaFile = __DIR__ . '/instance-meta.json';
+if (file_exists($metaFile)) {
+    $meta = json_decode(file_get_contents($metaFile), true);
+    if (is_array($meta)) {
+        foreach ($meta as $name => $data) {
+            if (!isset($instance[$name]) || !is_array($data)) {
+                continue;
+            }
+            $instance[$name] = array_merge($instance[$name], $data);
+        }
+    }
+}
 ?>

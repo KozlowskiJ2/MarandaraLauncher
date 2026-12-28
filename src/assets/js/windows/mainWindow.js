@@ -6,6 +6,7 @@
 const { app, BrowserWindow, Menu } = require("electron");
 const path = require("path");
 const os = require("os");
+const fs = require("fs");
 let dev = process.env.DEV_TOOL === 'open';
 let mainWindow = undefined;
 
@@ -22,7 +23,7 @@ function destroyWindow() {
 function createWindow() {
     destroyWindow();
     mainWindow = new BrowserWindow({
-        title: app.getName(),
+        title: 'Marandara Launcher',
         width: 1280,
         height: 720,
         minWidth: 980,
@@ -43,6 +44,16 @@ function createWindow() {
         if (mainWindow) {
             if (dev) mainWindow.webContents.openDevTools({ mode: 'detach' })
             mainWindow.show()
+            setTimeout(async () => {
+                try {
+                    await mainWindow.webContents.executeJavaScript(`document.querySelector('.settings-btn')?.click()`);
+                    await new Promise(r => setTimeout(r, 600));
+                    let image = await mainWindow.webContents.capturePage();
+                    fs.writeFileSync(path.join(app.getAppPath(), 'data', 'ui-capture-settings.png'), image.toPNG());
+                } catch (err) {
+                    fs.writeFileSync(path.join(app.getAppPath(), 'data', 'ui-capture-error.txt'), String(err));
+                }
+            }, 9000);
         }
     });
 }

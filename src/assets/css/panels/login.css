@@ -3,15 +3,38 @@
     align-items: center;
     justify-content: center;
     height: 100%;
+    background: rgba(0, 0, 0, 0.28);
+}
+
+.login-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 380px;
+    padding: 28px 36px 24px;
+    background: rgba(8, 8, 8, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.login-logo {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    object-fit: cover;
+}
+
+.login-brand {
+    margin: 12px 0 8px;
+    font-size: 1.3rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
 }
 
 .login-tabs {
-    position: absolute;
-    padding: 15px;
-    background: var(--background);
-    border-radius: 15px;
+    position: relative;
     text-align: center;
-    min-width: 40%;
+    width: 100%;
 }
 
 .login-home,
@@ -22,29 +45,36 @@
 }
 
 .login-text {
-    font-size: 1.3rem;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: #ddd;
 }
 
 .connect,
 .cancel {
     background: none;
-    color: var(--color);
-    border: solid 4px var(--element-color);
-    border-radius: 10px;
-    padding: 0.3rem 4rem;
+    color: #fff;
+    border: 1px solid var(--element-color);
+    padding: 0.4rem 2.4rem;
     font-size: inherit;
-    font-weight: bold;
+    font-weight: 700;
+    letter-spacing: 0.08em;
     margin: 15px 10px;
+    cursor: pointer;
+}
+
+.connect:hover,
+.cancel:hover {
+    text-shadow: 0 0 14px #fff;
 }
 
 .input-login .email,
 .input-login .password,
 .A2F {
     color: var(--color);
-    background: none;
-    border: solid 2px var(--element-color);
-    border-radius: 30px;
-    width: 50%;
-    padding: 0.4rem 1rem;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 70%;
+    padding: 0.45rem 1rem;
     margin-top: 10px;
 }

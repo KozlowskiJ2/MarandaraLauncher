@@ -4,6 +4,8 @@ const path = require('path');
 
 const root = path.resolve(__dirname, '..');
 const devtools = process.argv.includes('--devtools');
+const webPort = Number(process.env.MARANDARA_WEB_PORT || 3847);
+const webHost = process.env.MARANDARA_WEB_HOST || '127.0.0.1';
 
 function waitForServer(url, attempts = 40) {
     return new Promise((resolve, reject) => {
@@ -27,7 +29,7 @@ const serve = spawn(process.execPath, [path.join(__dirname, 'serve-webfolder.js'
     stdio: 'inherit'
 });
 
-waitForServer('http://127.0.0.1:3847/config').then(() => {
+waitForServer(`http://${webHost}:${webPort}/config`).then(() => {
     const env = { ...process.env, NODE_ENV: 'dev' };
     if (devtools) env.DEV_TOOL = 'open';
     const electronBin = require('electron');

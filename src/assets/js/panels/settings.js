@@ -3,9 +3,11 @@
  * Luuxis License v1.0 (voir fichier LICENSE pour les détails en FR/EN)
  */
 
-import { changePanel, accountSelect, database, Slider, config, setStatus, popup, appdata, setBackground } from '../utils.js'
-const { ipcRenderer } = require('electron');
+import { changePanel, accountSelect, database, Slider, config, setStatus, popup, appdata, setBackground, pkg } from '../utils.js'
+const { ipcRenderer, shell } = require('electron');
 const os = require('os');
+const fs = require('fs');
+const path = require('path');
 
 class Settings {
     static id = "settings";
@@ -18,6 +20,9 @@ class Settings {
         this.javaPath()
         this.resolution()
         this.launcher()
+        this.mods()
+        this.about()
+        this.updates()
     }
 
     navBTN() {
@@ -47,6 +52,10 @@ class Settings {
     }
 
     accounts() {
+        document.querySelector('.add-microsoft-account')?.addEventListener('click', () => {
+            document.querySelector('#add')?.click()
+        })
+
         document.querySelector('.accounts-list').addEventListener('click', async e => {
             let popupAccount = new popup()
             try {
@@ -58,7 +67,7 @@ class Settings {
                         color: 'var(--color)'
                     })
 
-                    if (id == 'add') {
+                    if (id == 'add' || e.target.closest('#add')) {
                         document.querySelector('.cancel-home').style.display = 'inline'
                         return changePanel('login')
                     }
@@ -299,6 +308,13 @@ class Settings {
             document.querySelector('.close-none').classList.add('active-close');
         }
 
+        let dataDirectoryInput = document.querySelector('.data-directory-input')
+        if (dataDirectoryInput) {
+            let root = await appdata()
+            let folder = process.platform == 'darwin' ? this.config.dataDirectory : `.${this.config.dataDirectory}`
+            dataDirectoryInput.value = `${root}/${folder}`
+        }
+
         closeBox.addEventListener("click", async e => {
             if (e.target.classList.contains('close-btn')) {
                 let activeClose = document.querySelector('.active-close');
@@ -320,6 +336,56 @@ class Settings {
                     configClient.launcher_config.closeLauncher = "close-none";
                     await this.db.updateData('configClient', configClient);
                 }
+            }
+        })
+    }
+
+    async mods() {
+        let countEl = document.querySelector('#mods-count')
+        if (!countEl) return
+        try {
+            let root = await appdata()
+            let folder = process.platform == 'darwin' ? this.config.dataDirectory : `.${this.config.dataDirectory}`
+            let modsDir = path.join(root, folder, 'instances', 'Marandara', 'mods')
+            if (fs.existsSync(modsDir)) {
+                let count = fs.readdirSync(modsDir).filter(name => name.endsWith('.jar')).length
+                countEl.textContent = String(count)
+                return
+            }
+        } catch (err) {
+            console.error(err)
+        }
+        countEl.textContent = 'definido pelo pack'
+    }
+
+    about() {
+        document.querySelectorAll('.about-version, .updates-version').forEach(el => {
+            el.textContent = pkg.version
+        })
+        document.querySelectorAll('.about-link').forEach(link => {
+            link.addEventListener('click', () => {
+                let url = link.dataset.url
+                if (!url || new URL(url).protocol !== 'https:') return
+                shell.openExternal(url)
+            })
+        })
+    }
+
+    updates() {
+        let button = document.querySelector('.updates-check-btn')
+        let result = document.querySelector('.updates-check-result')
+        if (!button || !result) return
+        button.addEventListener('click', async () => {
+            result.textContent = 'Procurando atualizações...'
+            try {
+                let update = await ipcRenderer.invoke('update-app')
+                if (update?.updateInfo?.version && update.updateInfo.version !== pkg.version) {
+                    result.textContent = `Atualização disponível: ${update.updateInfo.version}`
+                } else {
+                    result.textContent = 'Você está rodando a versão mais recente.'
+                }
+            } catch (err) {
+                result.textContent = 'Não foi possível verificar atualizações agora. No fluxo de desenvolvimento isso é esperado se ainda não houver instalador publicado.'
             }
         })
     }
