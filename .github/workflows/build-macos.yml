@@ -58,9 +58,10 @@ jobs:
           set -euo pipefail
           tag="v$(node -p "require('./package.json').version")"
           ls -la dist
-          mapfile -t files < <(find dist -maxdepth 1 -type f \( -name '*mac*' -o -name 'latest-mac.yml' \))
+          shopt -s nullglob
+          files=(dist/*)
           if [ "${#files[@]}" -eq 0 ]; then
-            echo "No macOS artifacts found in dist/"
+            echo "No artifacts found in dist/"
             exit 1
           fi
           gh release upload "$tag" "${files[@]}" --clobber
