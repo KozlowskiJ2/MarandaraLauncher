@@ -52,18 +52,20 @@ jobs:
         run: npm run build -- --publish=never
 
       - name: Upload macOS assets to release
+        shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           tag="v$(node -p "require('./package.json').version")"
-          find dist -type f | sort
-          mapfile -t files < <(find dist -type f)
-          if [ "${#files[@]}" -eq 0 ]; then
-            echo "No artifacts found under dist/"
-            exit 1
-          fi
-          for file in "${files[@]}"; do
+          find dist -maxdepth 1 -type f | sort
+          count=0
+          while IFS= read -r -d '' file; do
+            count=$((count + 1))
             echo "Uploading $file"
             gh release upload "$tag" "$file" --clobber
-          done
+          done < <(find dist -maxdepth 1 -type f -print0)
+          if [ "$count" -eq 0 ]; then
+            echo "No installer artifacts in dist/ root"
+            exit 1
+          fi
