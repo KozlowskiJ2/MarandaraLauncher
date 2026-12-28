@@ -56,7 +56,7 @@ O conteúdo jogável da instância (mods, configs, kubejs, saves, logs) não ent
 
 ## Login Microsoft
 
-O `client_id` atual é o aplicativo de exemplo do Selvania. Para produção, crie um app no Azure e substitua `client_id` em `webfolder/launcher/config-launcher/config.json`.
+O `client_id` é o aplicativo Azure **Marandara Launcher**: `e9fda004-333b-48b6-8418-964041a17606`. Ele fica em `webfolder/launcher/config-launcher/config.json` e em `distribution/config.json`. O redirect é `https://login.live.com/oauth20_desktop.srf`.
 
 ## Licença
 
