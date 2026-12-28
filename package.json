@@ -1,22 +1,25 @@
 {
-    "name": "Selvania-Launcher",
-    "preductname": "Selvania Launcher",
-    "version": "2.2.2",
-    "description": "Launcher Mincraft pour le serveur Selvania",
+    "name": "MarandaraLauncher",
+    "productName": "Marandara Launcher",
+    "preductname": "Marandara Launcher",
+    "version": "0.1.0",
+    "description": "Launcher oficial do modpack Marandara para Minecraft 1.21.1 + NeoForge",
     "main": "src/app.js",
     "author": {
         "name": "luuxis, Inc.",
-        "email": "contact@luuxis.fr",
-        "url": "https://github.com/luuxis"
+        "url": "https://github.com/Luuxis/Selvania-Launcher"
     },
-    "url": "http://luuxcraft.fr/api/user/bb8f5247-1d38-41bb-ab6d-3200471a06b2",
+    "url": "http://127.0.0.1:3847",
     "scripts": {
-        "start": "cross-env-shell NODE_ENV=dev electron .",
-        "dev": "cross-env-shell DEV_TOOL=open nodemon --exec npm start",
+        "sync-pack": "node tools/sync-pack.js",
+        "serve": "node tools/serve-webfolder.js",
+        "start": "node tools/dev.js",
+        "dev": "node tools/dev.js --devtools",
+        "electron": "cross-env-shell NODE_ENV=dev electron .",
         "build": "node build.js --obf=true --build=platform",
-        "icon": "node build.js --icon"
+        "icon": "node tools/make-icon.js && node build.js --icon"
     },
-    "license": "CCANC",
+    "license": "SEE LICENSE IN LICENSE.md",
     "nodemonConfig": {
         "ext": "js,html,css",
         "ignore": "**/test"
@@ -39,6 +42,6 @@
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/luuxis/Selvania-Launcher.git"
+        "url": "git+https://github.com/KozlowskiJ2/MarandaraLauncher.git"
     }
 }

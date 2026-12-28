@@ -6,3 +6,35 @@ dist
 node-v*
 data
 .DS_Store
+.env
+.env.*
+
+# Local pack source paths (machine-specific)
+pack-sources.json
+
+# Pack files are linked locally from the modpack / CurseForge instance
+webfolder/.cache
+webfolder/**/*.jar
+webfolder/instances/instances/*/mods
+webfolder/instances/instances/*/config
+webfolder/instances/instances/*/defaultconfigs
+webfolder/instances/instances/*/kubejs
+webfolder/instances/instances/*/options.txt
+webfolder/instances/instances/*/optionsof.txt
+webfolder/instances/instances/*/saves
+webfolder/instances/instances/*/logs
+webfolder/instances/instances/*/screenshots
+webfolder/instances/instances/*/crash-reports
+webfolder/instances/instances/*/local
+webfolder/instances/instances/*/resourcepacks
+webfolder/instances/instances/*/shaderpacks
+webfolder/instances/instances/*/voice-model
+webfolder/instances/instances/*/usernamecache.json
+webfolder/instances/instances/*/usercache.json
+webfolder/instances/instances/*/servers.dat
+
+# Optional local icon source
+src/assets/images/icon/source.png
+
+# Internal fork notes (local only; do not publish)
+docs/FORK.md

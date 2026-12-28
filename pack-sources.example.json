@@ -1,0 +1,13 @@
+{
+    "instanceName": "Marandara",
+    "minecraftVersion": "1.21.1",
+    "loaderType": "neoforge",
+    "loaderVersion": "21.1.268",
+    "mods": "../path/to/modpack/mods",
+    "instanceRoot": "../path/to/Instances/Marandara",
+    "linkFromInstance": [
+        "config",
+        "defaultconfigs",
+        "kubejs"
+    ]
+}

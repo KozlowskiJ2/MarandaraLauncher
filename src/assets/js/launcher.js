@@ -96,8 +96,8 @@ class Launcher {
                 java_config: {
                     java_path: null,
                     java_memory: {
-                        min: 2,
-                        max: 4
+                        min: 4,
+                        max: 8
                     }
                 },
                 game_config: {
@@ -144,8 +144,8 @@ class Launcher {
                 if (account.meta.type === 'Xbox') {
                     console.log(`Account Type: ${account.meta.type} | Username: ${account.name}`);
                     popupRefresh.openPopup({
-                        title: 'Connexion',
-                        content: `Refresh account Type: ${account.meta.type} | Username: ${account.name}`,
+                        title: 'Conexão',
+                        content: `Atualizando conta ${account.meta.type}: ${account.name}`,
                         color: 'var(--color)',
                         background: false
                     });
@@ -169,8 +169,8 @@ class Launcher {
                 } else if (account.meta.type == 'AZauth') {
                     console.log(`Account Type: ${account.meta.type} | Username: ${account.name}`);
                     popupRefresh.openPopup({
-                        title: 'Connexion',
-                        content: `Refresh account Type: ${account.meta.type} | Username: ${account.name}`,
+                        title: 'Conexão',
+                        content: `Atualizando conta ${account.meta.type}: ${account.name}`,
                         color: 'var(--color)',
                         background: false
                     });
@@ -193,8 +193,8 @@ class Launcher {
                 } else if (account.meta.type == 'Mojang') {
                     console.log(`Account Type: ${account.meta.type} | Username: ${account.name}`);
                     popupRefresh.openPopup({
-                        title: 'Connexion',
-                        content: `Refresh account Type: ${account.meta.type} | Username: ${account.name}`,
+                        title: 'Conexão',
+                        content: `Atualizando conta ${account.meta.type}: ${account.name}`,
                         color: 'var(--color)',
                         background: false
                     });
