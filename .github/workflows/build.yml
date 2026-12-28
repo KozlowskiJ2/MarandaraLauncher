@@ -85,11 +85,13 @@ jobs:
         run: |
           set -euo pipefail
           tag="v$(node -p "require('./package.json').version")"
-          ls -la dist
-          shopt -s nullglob
-          files=(dist/*)
+          find dist -type f | sort
+          mapfile -t files < <(find dist -type f)
           if [ "${#files[@]}" -eq 0 ]; then
-            echo "No artifacts found in dist/"
+            echo "No artifacts found under dist/"
             exit 1
           fi
-          gh release upload "$tag" "${files[@]}" --clobber
+          for file in "${files[@]}"; do
+            echo "Uploading $file"
+            gh release upload "$tag" "$file" --clobber
+          done
